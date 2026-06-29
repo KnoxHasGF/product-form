@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Form</title>
+
+<style>
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:#fff;
+    margin:30px;
+}
+
+.container{
+    width:850px;
+    margin:auto;
+}
+
+fieldset{
+    margin-bottom:12px;
+    padding:12px;
+}
+
+legend{
+    padding:0 5px;
+}
+
+.row{
+    display:flex;
+    margin-bottom:10px;
+    align-items:flex-start;
+}
+
+label{
+    width:150px;
+}
+
+input[type=text],
+input[type=email],
+input[type=number],
+select{
+    width:180px;
+    padding:4px;
+}
+
+textarea{
+    width:610px;
+    height:90px;
+}
+
+.submit{
+    text-align:right;
+}
+
+button{
+    background:blue;
+    color:white;
+    border:none;
+    padding:8px 15px;
+    border-radius:4px;
+    cursor:pointer;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<form
+action="https://teach-backend-fawn.vercel.app/api/product"
+method="POST"
+enctype="multipart/form-data">
+
+<fieldset>
+
+<legend>General Info</legend>
+
+<div class="row">
+<label>Item Name</label>
+<input
+type="text"
+name="itemName"
+value="Laptop">
+</div>
+
+<div class="row">
+<label>Description</label>
+
+<textarea
+name="itemDescription">Gaming Laptop</textarea>
+
+</div>
+
+<div class="row">
+<label>Category</label>
+
+<select name="category">
+<option value="notSpecified">notSpecified</option>
+<option value="consumption">consumption</option>
+<option value="household">household</option>
+<option value="electronic" selected>electronic</option>
+<option value="gadget">gadget</option>
+</select>
+
+</div>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Misc.</legend>
+
+<div class="row">
+<label>Inventory Amount</label>
+
+<input
+type="number"
+name="inventoryAmount"
+value="20">
+
+</div>
+
+<div class="row">
+<label>List Price</label>
+
+<input
+type="number"
+name="listPrice"
+value="1500">
+
+</div>
+
+<div class="row">
+<label>Available Stores</label>
+
+<div>
+<label><input type="checkbox" name="availableStore[]" value="Bangkok" checked>Bangkok</label>
+
+<label><input type="checkbox" name="availableStore[]" value="Pattaya">Pattaya</label>
+
+<label><input type="checkbox" name="availableStore[]" value="Phuket">Phuket</label>
+</div>
+
+</div>
+
+<div class="row">
+<label>Status</label>
+
+<div>
+
+<label><input type="radio" name="status" value="Active" checked>Active</label>
+
+<label><input type="radio" name="status" value="Inactive">Inactive</label>
+
+</div>
+
+</div>
+
+</fieldset>
+
+<fieldset>
+
+<legend>Staff</legend>
+
+<div class="row">
+
+<label>Staff Email</label>
+
+<input
+type="email"
+name="staffEmail"
+value="yourstudentemail@university.edu">
+
+</div>
+
+</fieldset>
+
+<div class="submit">
+<button type="submit">
+Submit Form
+</button>
+</div>
+
+</form>
+
+</div>
+
+</body>
+</html>
